@@ -4,38 +4,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ccd3d9">
     <title>SYNCO MESSAGE</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="app">
-    <aside>
-        <h1>SYNCO</h1>
-        <div class="subtitle">MESSAGE SYSTEM</div>
-        <p>Conversas</p>
-        <p>+ Nova conversa</p>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h1>SYNCO</h1>
+                <span>MESSAGE SYSTEM</span>
+            </div>
+        </div>
+
+        <div id="userPanel" class="user-panel hidden">
+            <div class="avatar">S</div>
+            <div>
+                <strong id="currentUsername">@user</strong>
+                <small>Conectado</small>
+            </div>
+        </div>
+
+        <div class="sidebar-info">
+            <span class="online-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+        <button id="logoutButton" class="logout-button hidden">
+            Sair da conta
+        </button>
     </aside>
 
     <main>
-        <header>SYNCO MESSAGE</header>
+        <header>
+            <div>
+                <strong>SYNCO MESSAGE</strong>
+                <small id="headerSubtitle">Seu espaço de comunicação.</small>
+            </div>
+            <span class="version">v0.2</span>
+        </header>
 
-        <div class="messages" id="messages">
-            <div class="bubble">Sistema iniciado.</div>
-            <div class="bubble mine">Olá, SYNCO!</div>
-        </div>
+        <section id="authSection" class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">S</div>
 
-        <form id="chatForm">
-            <input
-                id="messageInput"
-                placeholder="Digite uma mensagem..."
-                autocomplete="off"
-            >
-            <button type="submit">Enviar</button>
-        </form>
+                <h2 id="authTitle">Bem-vindo ao SYNCO</h2>
+                <p id="authDescription">
+                    Entre na sua conta ou crie uma nova.
+                </p>
+
+                <form id="authForm">
+                    <div id="usernameGroup" class="field hidden">
+                        <label for="username">Nome de usuário</label>
+                        <input
+                            id="username"
+                            type="text"
+                            placeholder="ex: davi"
+                            minlength="3"
+                            maxlength="20"
+                            autocomplete="username"
+                        >
+                        <small>Use letras minúsculas, números e _</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">E-mail</label>
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Senha</label>
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Sua senha"
+                            minlength="6"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button id="submitButton" type="submit">
+                        Entrar
+                    </button>
+                </form>
+
+                <p id="statusMessage" class="status"></p>
+
+                <div class="switch-auth">
+                    <span id="switchText">Ainda não tem conta?</span>
+                    <button id="switchButton" type="button">
+                        Criar conta
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="homeSection" class="home-container hidden">
+            <div class="welcome-card">
+                <div class="welcome-icon">✦</div>
+                <h2>Você está conectado!</h2>
+                <p>Bem-vindo ao SYNCO MESSAGE.</p>
+                <div class="account-tag" id="welcomeUsername">@user</div>
+            </div>
+
+            <div class="coming-soon">
+                <span>EM DESENVOLVIMENTO</span>
+                <h3>Conversas</h3>
+                <p>
+                    A pesquisa de usuários e as mensagens
+                    em tempo real serão implementadas na próxima etapa.
+                </p>
+            </div>
+        </section>
     </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
