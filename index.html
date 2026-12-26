@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNCO MESSAGE</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #ccd3d9;
+            font-family: Arial, sans-serif;
+            color: #243746;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+
+        .app {
+            width: min(950px, 95%);
+            height: 650px;
+            background: #edf2f5;
+            border: 1px solid white;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px #64758255;
+            overflow: hidden;
+            display: flex;
+        }
+
+        aside {
+            width: 280px;
+            background: #dce5eb;
+            padding: 22px;
+            border-right: 1px solid white;
+        }
+
+        h1 {
+            color: #168bb2;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            color: #71818c;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px;
+            background: #f8fbfd;
+            border-bottom: 1px solid white;
+            font-weight: bold;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bubble {
+            padding: 13px 17px;
+            border-radius: 14px;
+            max-width: 75%;
+            background: white;
+            box-shadow: 0 2px 6px #00000010;
+        }
+
+        .mine {
+            align-self: flex-end;
+            background: #bcecf5;
+        }
+
+        form {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            background: #f8fbfd;
+        }
+
+        input {
+            flex: 1;
+            padding: 13px;
+            border: 1px solid #ccd8df;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        button {
+            background: #159dc1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #087c9c;
+        }
+
+        @media(max-width: 600px) {
+            aside {
+                display: none;
+            }
+            .app {
+                height: 100vh;
+                width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <aside>
+        <h1>SYNCO</h1>
+        <div class="subtitle">MESSAGE SYSTEM</div>
+        <p>Conversas</p>
+        <p>+ Nova conversa</p>
+    </aside>
+
+    <main>
+        <header>SYNCO MESSAGE</header>
+
+        <div class="messages" id="messages">
+            <div class="bubble">
+                Sistema iniciado.
+            </div>
+            <div class="bubble mine">
+                Olá, SYNCO!
+            </div>
+        </div>
+
+        <form id="chatForm">
+            <input id="messageInput" placeholder="Digite uma mensagem..." autocomplete="off">
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+</div>
+
+<script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("messageInput");
+    const messages = document.getElementById("messages");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble mine";
+        bubble.textContent = text;
+
+        messages.appendChild(bubble);
+        input.value = "";
+        messages.scrollTop = messages.scrollHeight;
+    });
+</script>
+
+</body>
+</html>
